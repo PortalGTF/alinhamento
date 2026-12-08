@@ -134,7 +134,7 @@ const PREFIX='cvz-', SECONDS=10;
 // 1. Crie conta grátis em https://dashboard.metered.ca (20 GB/mês, sem cartão)
 // 2. Menu "TURN Server" > "Add Credential" > "Show ICE Servers Array"
 // 3. Cole aqui dentro dos colchetes tudo o que ele mostrar. Mesmo passando pela retransmissão, a conversa segue criptografada de ponta a ponta.
-const TURN=[];
+const TURN=[{urls:['turn:free.expressturn.com:3478?transport=udp','turn:free.expressturn.com:3478?transport=tcp','turns:free.expressturn.com:443?transport=tcp'],username:'000000002112198624',credential:'CrhKGitvc2eXweCubr5n6tOjHG8='}];
 const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.relay.metered.ca:80'},...TURN]};
 let peer=null, conn=null, room=null, role=null, ended=false, retry=0;
 const inbox=new Map(); // fotos recebidas e ainda não abertas (só na memória)
